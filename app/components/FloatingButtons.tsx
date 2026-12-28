@@ -4,8 +4,8 @@
 import { motion } from "framer-motion";
 
 export default function FloatingButtons() {
-  const whatsappNumber = "966549038626";
-  const phoneNumber = "+966549038626";
+  const whatsappNumber = "966578369792";
+  const phoneNumber = "+966578369792";
 
   const trackConversion = (url: string, sendTo: string) => {
     let opened = false;
