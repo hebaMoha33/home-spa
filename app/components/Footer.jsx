@@ -1,16 +1,13 @@
-export const Footer = () => {
-  return (
-    <footer className="bg-[#113667]">
-      <div className="max-w-screen-2xl mx-auto px-4 md:px-8">
-        <div className="py-10 text-center">
-          <p className="text-gray-200 text-sm sm:text-base">
-            جميع الحقوق محفوظة لدى هوم سبا للرجال 2023 ©
-          </p>
-          <p className="text-gray-400 text-xs sm:text-sm mt-2">
-            تجربة استرخاء فاخرة ومميزة للرجال في قلب الرياض
-          </p>
-        </div>
-      </div>
-    </footer>
-  );
-};
+import ContactLink from "./ContactLink";
+import Brand from "./Brand";
+
+export const Footer = () => (
+  <footer className="site-footer">
+    <div className="footer-inner">
+      <div><Brand footer /><p>مساج منزلي وفندقي للرجال في الرياض، 24 ساعة يوميًا.</p></div>
+      <nav aria-label="روابط التذييل"><a href="/#services">الخدمات</a><a href="/#booking">نموذج الحجز</a><a href="/#coverage">مناطق الخدمة</a><a href="/#faq">الأسئلة الشائعة</a><a href="/blog">المدونة</a></nav>
+      <div><ContactLink className="footer-book" label="احجز عبر واتساب">احجز عبر واتساب <span aria-hidden="true">←</span></ContactLink></div>
+    </div>
+    <div className="footer-bottom">جميع الحقوق محفوظة لدى هوم سبا للرجال.</div>
+  </footer>
+);

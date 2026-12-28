@@ -1,68 +1,32 @@
-"use client";
+import ContactLink from "./ContactLink";
 
-import { useState } from "react";
-
-export default function BookingFormMap() {
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    message: "",
-  });
-  const [status, setStatus] = useState("");
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("جاري الإرسال...");
-
-    const res = await fetch("/api/book", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-
-    const data = await res.json();
-    setStatus(data.message);
-    if (data.success) setForm({ name: "", phone: "", email: "", message: "" });
-  };
-
+export default function MapSection() {
   return (
-    <section className="relative w-full py-16 flex flex-col items-center px-4">
-      
-      {/* الخريطة */}
-      <div className="w-full max-w-6xl h-80 lg:h-[400px] rounded-3xl overflow-hidden shadow-xl">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.408200157729!2d46.67529551500057!3d24.7135515841117!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f033327a9f6f1%3A0xa30b1c307dd0f4f0!2sRiyadh%2C%20Saudi%20Arabia!5e0!3m2!1sar!2ssa!4v1700000000000!5m2!1sar!2ssa"
-          className="w-full h-full"
-          loading="lazy"
-        ></iframe>
+    <section id="coverage" className="site-section coverage-wide">
+      <div className="coverage-heading">
+        <h2>نصل إليك في الرياض</h2>
+        <p>استمتع بجلسة مساج رجالي في منزلك أو فندقك. نغطي جميع أحياء الرياض على مدار الساعة.</p>
       </div>
-
-      {/* الفورم الشفاف */}
-      <div
-        className="
-          w-full max-w-3xl 
-          -mt-20 
-          bg-white/20 
-          backdrop-blur-md 
-          shadow-xl 
-          border border-white/40 
-          rounded-3xl 
-          p-8 
-          text-right
-        "
-      >
-        {/* معلومات أسفل الفورم */}
-        <div className="mt-6 text-gray-800 text-right space-y-1">
-          <p>📍 العنوان: السعودية، الرياض</p>
-          <p>🕒 أوقات العمل: 24 ساعة</p>
-          <p>📅 أيام العمل: كل أيام الأسبوع</p>
+      <div className="coverage-stage">
+        <div className="coverage-map">
+          <iframe title="خريطة مدينة الرياض - نطاق الخدمة" src="https://www.google.com/maps?q=Riyadh%2C%20Saudi%20Arabia&z=11&output=embed" loading="lazy" style={{display:"block",position:"absolute",inset:0,width:"100%",height:"100%",border:0}} referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
         </div>
       </div>
+      <div className="coverage-panel">
+        <div className="coverage-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><span>نطاق الخدمة</span><strong>جميع أحياء الرياض</strong></div>
+        </div>
+        <div className="coverage-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3V10Z"/><path d="M9 20v-7h6v7"/></svg>
+          <div><span>نوع الخدمة</span><strong>منزلي وفندقي</strong></div>
+        </div>
+        <div className="coverage-detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><span>أوقات العمل</span><strong>24 ساعة يوميًا</strong></div>
+        </div>
+        <ContactLink className="primary-button" message="السلام عليكم، أود الاستفسار عن توفر خدمة المساج الرجالي في الحي أو الفندق الذي أقيم فيه بالرياض." label="استفسر عبر واتساب عن التوفر">استفسر عن التوفر <span aria-hidden="true">←</span></ContactLink>
+      </div>
+      <p className="coverage-note">الخريطة للتعريف بنطاق الخدمة فقط؛ لا يوجد مقر لاستقبال العملاء.</p>
     </section>
   );
 }

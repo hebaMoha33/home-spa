@@ -1,109 +1,77 @@
-"use client";
-
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
-
-import "swiper/css";
-
+import ContactLink from "./ContactLink";
+const items = [
+  {
+    "title": "مساج سويدي",
+    "value": "مساج سويدي",
+    "image": 5473182,
+    "alt": "أخصائي يطبق مساجًا على كتفي عميل رجل",
+    "description": "حركات انسيابية وضغط خفيف إلى متوسط باليدين، تناسب من يرغب في الاسترخاء العام بعد العمل أو الإجهاد اليومي.",
+    "detail": "ضغط قابل للتعديل حسب تفضيلك"
+  },
+  {
+    "title": "مساج تايلندي",
+    "value": "مساج تايلندي",
+    "image": 5473177,
+    "alt": "أخصائي رجل يعمل على ساقي عميل رجل",
+    "description": "جلسة تجمع بين الضغط اليدوي وتمددات الجسم المدروسة، مناسبة لمن يفضل جلسة أكثر نشاطًا وحركة من المساج الهادئ.",
+    "detail": "ضغط وتمددات حسب الراحة"
+  },
+  {
+    "title": "مساج الأحجار الساخنة",
+    "value": "مساج أحجار ساخنة",
+    "image": 6560292,
+    "alt": "أحجار بازلت وأدوات جلسة المساج",
+    "description": "تُستخدم الأحجار الدافئة ضمن جلسة المساج لتجربة تجمع بين الدفء والحركات الهادئة. تُراعى درجة الحرارة ومدى ارتياحك.",
+    "detail": "جلسة بدفء لطيف"
+  },
+  {
+    "title": "مساج VIP فاخر",
+    "value": "مساج VIP فاخر",
+    "image": 35884499,
+    "alt": "طاولة مساج ومناشف وتجهيزات جلسة",
+    "description": "جلسة مساج تُنسَّق حسب تفضيلاتك وأجواء المكان، لمن يرغب في تجربة أكثر خصوصية في المنزل أو الفندق. استفسر عن تفاصيل الباقة عند الحجز.",
+    "detail": "تنسيق مسبق حسب الطلب"
+  },
+  {
+    "title": "مساج استرخائي",
+    "value": "مساج استرخائي",
+    "image": 5473186,
+    "alt": "مساج ظهر رجل بواسطة أخصائي رجالي",
+    "description": "حركات متدرجة وهادئة تساعدك على أخذ استراحة من يومك. اختر مناطق الجسم ودرجة الضغط التي تشعرك بالراحة.",
+    "detail": "حركات هادئة ومتدرجة"
+  },
+  {
+    "title": "كاسات الهواء",
+    "value": "كاسات هواء",
+    "image": 11581415,
+    "alt": "كاسات الشفط المستخدمة في جلسات كاسات الهواء",
+    "description": "جلسة تعتمد على كاسات الشفط. تواصل معنا للتأكد من تفاصيلها ومدى ملاءمتها لك قبل الحجز، وأخبر الأخصائي عن أي ظروف صحية ذات صلة.",
+    "detail": "الملاءمة تُراجع قبل الحجز"
+  }
+];
 export default function Services() {
-
-  const items = [
-
-    {
-      title: "مساج سويدي للرجال (Swedish Massage)",
-      text: "جلسة مهنية تعتمد على حركات هادئة للمساعدة على الاسترخاء وتقليل إجهاد اليوم.",
-      image: "/siwidi.jpg",
-    },
-
-    {
-      title: "مساج استرخائي للرجال",
-      text: "جلسة استرخاء مريحة يقدمها أخصائي رجالي محترف في المنزل أو الفندق داخل الرياض.",
-      image: "/hero3.jpg",
-    },
-
-    {
-      title: "مساج تايلندي للرجال (Thai Massage)",
-      text: "جلسة تعتمد على تقنيات الضغط والتمدد للمساعدة على استرخاء الجسم وتحسين الشعور بالراحة.",
-      image: "/taylind.jpg",
-    },
-
-    {
-      title: "مساج الأحجار الساخنة للرجال",
-      text: "جلسة استرخاء باستخدام أحجار دافئة وتقنيات مساج مهنية للمساعدة على راحة العضلات.",
-      image: "/ahjar.jpg",
-    },
-
-  ];
-
   return (
-
-    <section
-      id="services"
-      className="w-full py-12 px-4 bg-transparent"
-    >
-
-      <h2 className="text-3xl font-extrabold text-gray-900 mb-3 text-center">
-        خدمات المساج للرجال
-      </h2>
-
-      <p className="text-gray-600 text-sm md:text-base text-center mb-10">
-        جميع الجلسات يقدمها أخصائيون رجال والخدمة مخصصة للعملاء الرجال فقط
-      </p>
-
-      <Swiper
-        modules={[Autoplay]}
-        slidesPerView={1}
-        spaceBetween={20}
-        loop={true}
-        autoplay={{
-          delay: 3000,
-          disableOnInteraction: false,
-        }}
-        breakpoints={{
-          768: {
-            slidesPerView: 2,
-          },
-
-          1024: {
-            slidesPerView: 3,
-          },
-        }}
-      >
-
-        {items.map((item, i) => (
-
-          <SwiperSlide key={i}>
-
-            <div className="relative rounded-2xl overflow-hidden shadow-lg">
-
-              <img
-                src={item.image}
-                alt={item.title}
-                className="w-full h-56 md:h-64 object-cover"
-              />
-
-              {/* النص داخل الصورة */}
-              <div className="absolute inset-0 flex flex-col justify-end p-5 text-right bg-gradient-to-t from-black/70 to-transparent">
-
-                <h3 className="text-xl md:text-2xl font-bold text-white">
-                  {item.title}
-                </h3>
-
-                <p className="text-sm md:text-base text-white mt-1">
-                  {item.text}
-                </p>
-
-              </div>
-
+    <section id="services" className="site-section services services-v4">
+      <div className="section-heading split-heading">
+        <div><h2>خدمات المساج للرجال</h2></div>
+        <p>اختر نوع الجلسة حسب ما تحتاجه، وحدد المدة المناسبة لك عند الحجز.</p>
+      </div>
+      <p className="mobile-swipe-note">اسحب لتصفح الخدمات <span aria-hidden="true">←</span></p>
+      <div className="service-grid" tabIndex={0} aria-label="خدمات المساج، يمكن تمريرها أفقيًا">
+        {items.map((item) => (
+          <article className="service-card" key={item.value}>
+            <div className="service-image">
+              <img src={`https://images.pexels.com/photos/${item.image}/pexels-photo-${item.image}.jpeg?auto=compress&cs=tinysrgb&w=720`} alt={item.alt} width="720" height="480" loading="lazy" />
             </div>
-
-          </SwiperSlide>
-
+            <div className="service-card-copy">
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <div className="service-detail">{item.detail}</div>
+              <ContactLink service={item.value} className="service-book" label={`احجز ${item.title} عبر واتساب`}>احجز عبر واتساب <span aria-hidden="true">←</span></ContactLink>
+            </div>
+          </article>
         ))}
-
-      </Swiper>
-
+      </div>
     </section>
-
   );
 }

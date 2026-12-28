@@ -1,70 +1,27 @@
-"use client";
-
-import { motion } from "framer-motion";
+import ContactLink from "./ContactLink";
+import { WhatsAppIcon, PhoneIcon } from "./ContactIcons";
 
 export default function HeroImage() {
   return (
-    <section className="w-full px-4 flex justify-center">
-      <div className="
-        relative w-full max-w-6xl 
-        h-[380px] sm:h-[450px] md:h-[520px] 
-        rounded-3xl overflow-hidden shadow-xl
-        bg-gray-900 dark:bg-gray-800
-      ">
-
-        {/* الصورة */}
-        <img
-          src="/hero3.jpg"
-          alt="صورة المركز"
-          className="w-full h-full object-cover object-center scale-110 brightness-[0.85] dark:brightness-75"
-        />
-
-        {/* تدرج راقي */}
-        <div className="absolute inset-0 bg-gradient-to-l from-black/60 via-black/30 to-transparent dark:from-black/80 dark:via-black/40"></div>
-
-        {/* النص على اليمين */}
-        <motion.div
-          initial={{ opacity: 0, x: 45 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
-          className="
-            absolute top-1/2 right-6 sm:right-10 
-            -translate-y-1/2 text-white 
-            max-w-xs sm:max-w-sm md:max-w-md 
-            text-right px-2
-          "
-        >
-          {/* العنوان */}
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-snug drop-shadow-lg">
-            استرخِ…  
-            <span className="text-amber-300">راحة جسمك</span> تبدأ من هنا
-          </h1>
-
-          {/* النص العادي */}
-          <p className="mt-3 text-sm sm:text-lg md:text-xl opacity-90 leading-relaxed">
-            نؤمن أن الراحة ليست رفاهية، بل ضرورة.  
-            لهذا صممنا تجارب مساج عصرية تُعيد لجسدك قوته ولعقلك صفاءه،  
-            ليصبح كل وقت تقضيه معنا استثمارًا في راحتك وجودة حياتك.
-          </p>
-        </motion.div>
-
-        {/* جملة تسويقية بخط كبير وشفاف مع Fade-in */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 2 }}
-          className="
-            absolute bottom-6 left-1/2 -translate-x-1/2 
-            text-white/60 dark:text-white/50 
-            text-base sm:text-2xl md:text-3xl 
-            font-extrabold tracking-wide 
-            text-center px-4 sm:px-0
-            drop-shadow-xl
-          "
-        >
-          نصل إليك في جميع أحياء الرياض بخدمة سبا منزلية على مدار اليوم
-        </motion.div>
-
+    <section className="hero hero-v3" aria-labelledby="hero-title">
+      <div className="hero-inner">
+        <div className="hero-copy">
+          <p className="hero-location"><span aria-hidden="true" className="location-dot" /> الرياض · خدمة منزلية وفندقية</p>
+          <h1 id="hero-title">مساج رجالي في الرياض<br /> <span>يصلك أينما كنت.</span></h1>
+          <p className="hero-description">جلسات مساج للرجال فقط مع أخصائيين فلبينيين رجال، في منزلك أو فندقك بجميع أحياء الرياض.</p>
+          <div className="hero-actions">
+            <ContactLink className="primary-button" label="احجز جلستك عبر واتساب"><WhatsAppIcon /> احجز عبر واتساب</ContactLink>
+            <ContactLink channel="phone" className="hero-services-link" label="اتصل بنا مباشرة"><PhoneIcon /> اتصال مباشر</ContactLink>
+          </div>
+        </div>
+        <figure className="hero-picture">
+          <img src="https://images.pexels.com/photos/5888130/pexels-photo-5888130.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="صورة توضيحية لجلسة مساج لعميل رجل بواسطة أخصائي مساج رجالي" width="1600" height="1067" fetchPriority="high" />
+        </figure>
+      </div>
+      <div className="hero-benefits">
+        <div><span className="benefit-icon" aria-hidden="true">✓</span><strong>للرجال فقط</strong><small>أخصائيون رجال</small></div>
+        <div><span className="benefit-icon" aria-hidden="true">⌂</span><strong>المنزل أو الفندق</strong><small>داخل مدينة الرياض</small></div>
+        <div><span className="benefit-icon" aria-hidden="true">◷</span><strong>متاحون 24 ساعة</strong><small>طوال أيام الأسبوع</small></div>
       </div>
     </section>
   );

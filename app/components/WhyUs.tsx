@@ -1,39 +1,24 @@
-// components/WhyUs.tsx
-import React from "react";
+import ContactLink from "./ContactLink";
 
-const WhyUs: React.FC = () => {
+export default function WhyUs() {
   return (
-    <section  id="about" className="py-0 px-4 bg-transparent">
-      <div className="max-w-4xl mx-auto p-10 md:p-16 text-center 
-                      bg-white/10 backdrop-blur-lg rounded-3xl shadow-xl">
-        {/* العنوان */}
-        <h2 className="text-3xl md:text-5xl font-extrabold text-[#e27f06ff] mb-6 tracking-tight font-[Cairo]">
-          لماذا نحن
-        </h2>
-
-        {/* الفقرة الأولى */}
-        <p className="text-gray-900 text-base md:text-lg leading-relaxed mb-4 font-[Cairo]">
-          طاقمنا الفلبيني المحترف يتمتع بخبرة عالية وتقنيات عالمية في المساج، ليمنحك تجربة تجمع بين الاحتراف، الهدوء، والعناية الفائقة بأدق التفاصيل 
-        </p>
-
-        {/* الفقرة الثانية */}
-        <p className="text-gray-800 text-base md:text-lg leading-relaxed mb-4 font-[Cairo]">
-          في <span className="font-semibold text-[#f8951bff]">Home Spa for Men</span> نصنع لك مساحة مختلفة تمامًا عن صخب اليوم وضغوط العمل. هنا… يبدأ كل شيء من لحظة دخولك، حيث الأجواء الهادئة، الروائح العطرية الراقية، واللمسات التي تعيد إليك توازنك ونشاطك 
-        </p>
-
-        {/* الفقرة الثالثة */}
-        <p className="text-gray-800 text-base md:text-lg leading-relaxed mb-4 font-[Cairo]">
-          سواء كنت تبحث عن استرخاء بعد يوم طويل، أو تجديد طاقتك أثناء إقامتك الفندقية، نحن نصل إليك بكل خصوصية وموثوقية 
-        </p>
-
-        {/* الخاتمة */}
-        <p className="text-gray-900 font-semibold text-lg md:text-xl font-[Cairo]">
-          استرخِ في مكانك… واترك الباقي علينا  <br />
-          <span className="text-[#e27f06ff]">Home Spa for Men              رفاهيتك تبدأ من حيث أنت </span>
-        </p>
+    <section id="about" className="about-section about-v4">
+      <div className="site-section about-grid">
+        <figure className="about-photo">
+          <img src="https://images.pexels.com/photos/3872899/pexels-photo-3872899.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="مناشف مرتبة وزجاجة من مستلزمات جلسة المساج" width="1100" height="730" loading="lazy" />
+        </figure>
+        <div className="about-copy">
+          <h2>راحة المنزل،<br /> وخصوصية الجلسة.</h2>
+          <p>هوم سبا خدمة مساج رجالي منزلية وفندقية، نغطي جميع أحياء الرياض على مدار الساعة. ينسق فريق خدمة العملاء معك نوع الجلسة والأخصائي المناسب.</p>
+          <div className="about-points">
+            <article><span aria-hidden="true">✓</span><div><h3>خدمة رجالية</h3><p>فريق المساج من الأخصائيين الفلبينيين الرجال فقط.</p></div></article>
+            <article><span aria-hidden="true">✓</span><div><h3>تجهيزات كاملة</h3><p>يحضر الأخصائي مستلزمات الجلسة إلى منزلك أو فندقك.</p></div></article>
+            <article><span aria-hidden="true">✓</span><div><h3>أخصائيون لأنواع المساج المختلفة</h3><p>يساعدك فريق خدمة العملاء في اختيار نوع الجلسة والتنسيق مع الأخصائي المناسب.</p></div></article>
+            <article><span aria-hidden="true">✓</span><div><h3>خدمة عملاء وتنسيق الحجز</h3><p>استفسر عن السعر والموعد وتفاصيل الجلسة قبل تأكيد الحجز.</p></div></article>
+          </div>
+          <ContactLink className="secondary-button" label="احجز جلستك عبر واتساب">احجز عبر واتساب</ContactLink>
+        </div>
       </div>
     </section>
   );
-};
-
-export default WhyUs;
+}
