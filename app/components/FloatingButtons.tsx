@@ -43,24 +43,16 @@ export default function FloatingButtons() {
     }
   };
 
-  const pulse = {
-    scale: [1, 1.08, 1],
-    transition: {
-      duration: 2,
-      repeat: Infinity,
-      ease: "easeInOut" as const,
-    },
-  };
 
   return (
     <div
       style={{
         position: "fixed",
-        bottom: "25px",
-        right: "25px",
+        bottom: "18px",
+        left: "18px",
         display: "flex",
         flexDirection: "column",
-        gap: "14px",
+        gap: "10px",
         zIndex: 1000,
       }}
     >
@@ -87,17 +79,16 @@ export default function FloatingButtons() {
           );
         }}
         whileHover={{ scale: 1.15 }}
-        animate={pulse}
         style={{
           background:
-            "linear-gradient(135deg, #0fe75e 0%, #098778 100%)",
+            "#187d50",
           borderRadius: "50%",
-          width: "60px",
-          height: "60px",
+          width: "48px",
+          height: "48px",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          boxShadow: "0 6px 15px rgba(0,0,0,0.25)",
+          boxShadow: "0 4px 12px rgba(0,0,0,0.16)",
           cursor: "pointer",
         }}
       >
@@ -128,17 +119,16 @@ export default function FloatingButtons() {
           );
         }}
         whileHover={{ scale: 1.15 }}
-        animate={pulse}
         style={{
           background:
-            "linear-gradient(135deg, #FFD700 0%, #c66e04 100%)",
+            "#454B3E",
           borderRadius: "50%",
-          width: "60px",
-          height: "60px",
+          width: "48px",
+          height: "48px",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          boxShadow: "0 6px 15px rgba(0,0,0,0.25)",
+          boxShadow: "0 4px 12px rgba(0,0,0,0.16)",
           cursor: "pointer",
         }}
       >

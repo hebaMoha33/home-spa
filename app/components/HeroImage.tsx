@@ -1,70 +1,21 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 export default function HeroImage() {
   return (
-    <section className="w-full px-4 flex justify-center">
-      <div className="
-        relative w-full max-w-6xl 
-        h-[380px] sm:h-[450px] md:h-[520px] 
-        rounded-3xl overflow-hidden shadow-xl
-        bg-gray-900 dark:bg-gray-800
-      ">
-
-        {/* الصورة */}
-        <img
-          src="/hero3.jpg"
-          alt="صورة المركز"
-          className="w-full h-full object-cover object-center scale-110 brightness-[0.85] dark:brightness-75"
-        />
-
-        {/* تدرج راقي */}
-        <div className="absolute inset-0 bg-gradient-to-l from-black/60 via-black/30 to-transparent dark:from-black/80 dark:via-black/40"></div>
-
-        {/* النص على اليمين */}
-        <motion.div
-          initial={{ opacity: 0, x: 45 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
-          className="
-            absolute top-1/2 right-6 sm:right-10 
-            -translate-y-1/2 text-white 
-            max-w-xs sm:max-w-sm md:max-w-md 
-            text-right px-2
-          "
-        >
-          {/* العنوان */}
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-snug drop-shadow-lg">
-            استرخِ…  
-            <span className="text-amber-300">راحة جسمك</span> تبدأ من هنا
-          </h1>
-
-          {/* النص العادي */}
-          <p className="mt-3 text-sm sm:text-lg md:text-xl opacity-90 leading-relaxed">
-            نؤمن أن الراحة ليست رفاهية، بل ضرورة.  
-            لهذا صممنا تجارب مساج عصرية تُعيد لجسدك قوته ولعقلك صفاءه،  
-            ليصبح كل وقت تقضيه معنا استثمارًا في راحتك وجودة حياتك.
-          </p>
-        </motion.div>
-
-        {/* جملة تسويقية بخط كبير وشفاف مع Fade-in */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 2 }}
-          className="
-            absolute bottom-6 left-1/2 -translate-x-1/2 
-            text-white/60 dark:text-white/50 
-            text-base sm:text-2xl md:text-3xl 
-            font-extrabold tracking-wide 
-            text-center px-4 sm:px-0
-            drop-shadow-xl
-          "
-        >
-          نصل إليك في جميع أحياء الرياض بخدمة سبا منزلية على مدار اليوم
-        </motion.div>
-
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-inner">
+        <div className="hero-copy">
+          <p className="eyebrow">خدمة منزلية وفندقية داخل الرياض</p>
+          <h1 id="hero-title">مساج رجالي في الرياض،<br /> <span>في المكان الذي ترتاح فيه.</span></h1>
+          <p className="hero-description">استمتع بجلسة مساج مخصصة للرجال مع أخصائي رجالي، في منزلك أو فندقك دون الحاجة إلى التنقل.</p>
+          <div className="hero-actions">
+            <a className="primary-button" href="#booking">احجز جلستك الآن <span aria-hidden="true">←</span></a>
+            <a className="secondary-button" href="#services">تصفح خدماتنا</a>
+          </div>
+          <ul className="hero-facts"><li>للرجال فقط</li><li>داخل الرياض</li><li>في المنزل أو الفندق</li></ul>
+        </div>
+        <figure className="hero-picture">
+          <img src="/riyadh-skyline.jpg" alt="منظر فوتوغرافي لمدينة الرياض وأبراجها" width="1000" height="563" fetchPriority="high" />
+          <figcaption>الرياض، السعودية · <a href="https://commons.wikimedia.org/wiki/File:Riyadh_Skyline.jpg" target="_blank" rel="noreferrer">B.alotaby</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · عرض مقصوص</figcaption>
+        </figure>
       </div>
     </section>
   );
