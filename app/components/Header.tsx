@@ -27,25 +27,34 @@ export default function Header() {
   };
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const links = [
+    { href: "#services", text: "خدمات المساج" },
+    { href: "#about", text: "عن هوم سبا" },
+    { href: "#coverage", text: "مناطق الخدمة" },
+    { href: "#faq", text: "الأسئلة الشائعة" },
+  ];
+
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a href="#home" className="brand" aria-label="هوم سبا للرجال - الرئيسية">
-          <img src="/aaa.png" alt="هوم سبا للرجال" width="78" height="64" />
+        <a href="#home" className="brand" aria-label="هوم سبا للرجال - الرئيسية" onClick={() => setMenuOpen(false)}>
+          <img src="/aaa.png" alt="هوم سبا للرجال" width="144" height="144" />
         </a>
-        <button type="button" className="menu-toggle" aria-label="القائمة" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)}>☰</button>
-        <nav id="main-nav" className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="القائمة الرئيسية">
-          <a href="#home" onClick={() => setMenuOpen(false)}>الرئيسية</a>
-          <a href="#services" onClick={() => setMenuOpen(false)}>خدماتنا</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>عن هوم سبا</a>
-          <a href="#coverage" onClick={() => setMenuOpen(false)}>مناطق الخدمة</a>
-          <a href="#faq" onClick={() => setMenuOpen(false)}>الأسئلة الشائعة</a>
+        <nav className="main-nav" aria-label="القائمة الرئيسية">
+          {links.map(link => <a key={link.href} href={link.href}>{link.text}</a>)}
         </nav>
         <div className="header-actions">
-          <a className="contact-link" href={`tel:${phoneNumber}`} onClick={(e) => { e.preventDefault(); trackConversion(`tel:${phoneNumber}`); }}>اتصل بنا</a>
-          <a className="primary-button" href="#booking">احجز الآن</a>
+          <a className="contact-link" href={`tel:${phoneNumber}`} onClick={(e) => { e.preventDefault(); trackConversion(`tel:${phoneNumber}`); }}>
+            <span>اتصل بنا</span><strong dir="ltr">0578369792</strong>
+          </a>
+          <a className="primary-button" href="#booking" onClick={() => setMenuOpen(false)}>احجز الآن <span aria-hidden="true">←</span></a>
+          <button type="button" className="menu-toggle" aria-label={menuOpen ? "إغلاق القائمة" : "فتح القائمة"} aria-expanded={menuOpen} aria-controls="mobile-nav" onClick={() => setMenuOpen(!menuOpen)}><span></span><span></span></button>
         </div>
       </div>
+      <nav id="mobile-nav" className={menuOpen ? "mobile-nav is-open" : "mobile-nav"} aria-label="قائمة الجوال">
+        {links.map(link => <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.text}<span aria-hidden="true">←</span></a>)}
+        <a href={`tel:${phoneNumber}`} onClick={(e) => { e.preventDefault(); setMenuOpen(false); trackConversion(`tel:${phoneNumber}`); }}>اتصل بنا <span dir="ltr">0578369792</span></a>
+      </nav>
     </header>
   );
 }
