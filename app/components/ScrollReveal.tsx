@@ -28,28 +28,33 @@ export default function ScrollReveal() {
     const observer = new IntersectionObserver((entries) => {
       let sequence = 0;
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
+        if (!entry.isIntersecting || (entry.intersectionRatio < 0.18 && entry.intersectionRect.height < 150)) continue;
         observer.unobserve(entry.target);
         if (preference.matches) continue;
         // Keep interaction responsive: short distance, no blur, no scaling.
         const animation = entry.target.animate(
-          [{opacity: 0.25, transform: "translateY(14px)"}, {opacity: 1, transform: "translateY(0)"}],
-          {duration: 620, delay: Math.min(sequence++ * 45, 135), easing: "cubic-bezier(.22,.61,.36,1)", fill: "backwards"}
+          [{opacity: 0.4, transform: "translateY(12px)"}, {opacity: 1, transform: "translateY(0)"}],
+          {duration: 880, delay: Math.min(sequence++ * 55, 110), easing: "cubic-bezier(.22,.45,.36,1)", fill: "backwards"}
         );
         running.add(animation);
         animation.onfinish = () => running.delete(animation);
         animation.oncancel = () => running.delete(animation);
       }
-    }, {threshold: 0.10, rootMargin: "0px 0px -12px 0px"});
+    }, {threshold: [0, 0.08, 0.18], rootMargin: "0px 0px -90px 0px"});
 
-    const register = () => {
+    const register = (initial = false) => {
       document.querySelectorAll(targets).forEach(element => {
-        if (!seen.has(element)) { seen.add(element); observer.observe(element); }
+        if (seen.has(element)) return;
+        seen.add(element);
+        // Do not animate content already on screen when the page opens.
+        const rect = element.getBoundingClientRect();
+        if (initial && rect.bottom > 0 && rect.top < window.innerHeight) return;
+        observer.observe(element);
       });
     };
-    register();
+    register(true);
     // Next.js can stream sections in after the first render.
-    const updates = new MutationObserver(register);
+    const updates = new MutationObserver(() => register());
     updates.observe(document.body, {childList: true, subtree: true});
     const onPreferenceChange = () => {
       if (preference.matches) { running.forEach(animation => animation.cancel()); running.clear(); }
