@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface WindowWithGtag extends Window {
   gtag?: (...args: unknown[]) => void;
@@ -16,14 +16,6 @@ export default function BookingForm() {
   });
 
   const [status, setStatus] = useState("");
-  useEffect(() => {
-    const onSelectService = (event: Event) => {
-      const value = (event as CustomEvent<string>).detail;
-      if (typeof value === "string") setForm(prev => ({ ...prev, service: value }));
-    };
-    window.addEventListener("home-spa:select-service", onSelectService);
-    return () => window.removeEventListener("home-spa:select-service", onSelectService);
-  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<

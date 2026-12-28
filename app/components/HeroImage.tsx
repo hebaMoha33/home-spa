@@ -1,14 +1,17 @@
+import ContactLink from "./ContactLink";
+import { WhatsAppIcon, PhoneIcon } from "./ContactIcons";
+
 export default function HeroImage() {
   return (
     <section className="hero hero-v3" aria-labelledby="hero-title">
       <div className="hero-inner">
         <div className="hero-copy">
           <p className="hero-location"><span aria-hidden="true" className="location-dot" /> الرياض · خدمة منزلية وفندقية</p>
-          <h1 id="hero-title">مساج رجالي<br /> يصلك <span>أينما كنت.</span></h1>
+          <h1 id="hero-title">مساج رجالي في الرياض<br /> <span>يصلك أينما كنت.</span></h1>
           <p className="hero-description">جلسات مساج للرجال فقط، في منزلك أو فندقك داخل الرياض، مع أخصائي رجالي.</p>
           <div className="hero-actions">
-            <a className="primary-button" href="#booking">احجز جلستك الآن <span aria-hidden="true">←</span></a>
-            <a className="hero-services-link" href="#services">تعرّف على الخدمات</a>
+            <ContactLink className="primary-button" label="احجز جلستك عبر واتساب"><WhatsAppIcon /> احجز عبر واتساب</ContactLink>
+            <ContactLink channel="phone" className="hero-services-link" label="اتصل بنا مباشرة"><PhoneIcon /> اتصال مباشر</ContactLink>
           </div>
         </div>
         <figure className="hero-picture">

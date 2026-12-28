@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, isPreview } from "./site-config";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,9 +23,10 @@ const arabicFont = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "مساج منزلي وفندقي للرجال | Home Spa for Men",
-  description:
-    "مساج منزلي وفندقي مخصص للرجال داخل الرياض. اختر الخدمة والمدة وأرسل طلب الحجز.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  robots: { index: !isPreview, follow: !isPreview },
 };
 
 export default function RootLayout({
@@ -35,7 +37,8 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl">
       <head>
-        <link rel="stylesheet" href="/home-spa-design.css?v=4" />
+        <link rel="preconnect" href="https://images.pexels.com" />
+        <link rel="stylesheet" href="/home-spa-design.css?v=5" />
         {/* Google Tag Manager - HEAD */}
         <Script
           id="google-tag-manager"

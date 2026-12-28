@@ -1,3 +1,5 @@
+import ContactLink from "./ContactLink";
+
 export default function MapSection() {
   return (
     <section id="coverage" className="site-section coverage-grid coverage-v4">
@@ -5,11 +7,12 @@ export default function MapSection() {
         <h2>نصل إليك في الرياض</h2>
         <p>خدمة مساج رجالية في المنزل أو الفندق داخل الرياض. أخبرنا بالحي الذي تقيم فيه أو اسم الفندق، وسنؤكد لك توفر الخدمة والموعد.</p>
         <div className="coverage-locations"><span>المنزل</span><span>الفندق</span><span>داخل الرياض</span></div>
-        <a className="primary-button" href="#booking">استفسر عن التوفر <span aria-hidden="true">←</span></a>
+        <ContactLink className="primary-button" message="السلام عليكم، أود الاستفسار عن توفر خدمة المساج الرجالي في الحي أو الفندق الذي أقيم فيه بالرياض." label="استفسر عبر واتساب عن التوفر">استفسر عن التوفر <span aria-hidden="true">←</span></ContactLink>
       </div>
-      <figure className="coverage-picture">
-        <img src="https://images.pexels.com/photos/6628473/pexels-photo-6628473.jpeg?auto=compress&cs=tinysrgb&w=960" alt="طاولة مساج مجهزة في مساحة هادئة" loading="lazy" width="960" height="1440" />
-      </figure>
+      <div className="coverage-map">
+        <iframe title="مدينة الرياض - نطاق الخدمة وليس موقع مقر" src="https://www.google.com/maps?q=Riyadh%2C%20Saudi%20Arabia&output=embed" width="640" height="360" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+        <p>نطاق الخدمة: الرياض. لا يوجد مقر استقبال للعملاء.</p>
+      </div>
     </section>
   );
 }

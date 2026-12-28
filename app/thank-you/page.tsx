@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = { title: "تم استلام الطلب | هوم سبا", robots: { index: false, follow: false } };
 
 export default function ThankYouPage() {
   return (

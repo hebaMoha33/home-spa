@@ -1,3 +1,5 @@
+import ContactLink from "./ContactLink";
+
 export default function WhyUs() {
   return (
     <section id="about" className="about-section about-v4">
@@ -13,7 +15,7 @@ export default function WhyUs() {
             <article><span aria-hidden="true">✓</span><div><h3>المنزل أو الفندق</h3><p>نسق مكان الجلسة مع فريقنا داخل الرياض.</p></div></article>
             <article><span aria-hidden="true">✓</span><div><h3>وضوح قبل الحجز</h3><p>اتفق على المدة والسعر والموعد قبل التأكيد.</p></div></article>
           </div>
-          <a className="secondary-button" href="#booking">احجز جلستك</a>
+          <ContactLink className="secondary-button" label="احجز جلستك عبر واتساب">احجز عبر واتساب</ContactLink>
         </div>
       </div>
     </section>

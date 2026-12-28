@@ -1,4 +1,4 @@
-"use client";
+import ContactLink from "./ContactLink";
 const items = [
   {
     "title": "مساج سويدي",
@@ -50,10 +50,6 @@ const items = [
   }
 ];
 export default function Services() {
-  const selectService = (value: string) => {
-    window.dispatchEvent(new CustomEvent("home-spa:select-service", { detail: value }));
-    document.getElementById("booking")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  };
   return (
     <section id="services" className="site-section services services-v4">
       <div className="section-heading split-heading">
@@ -70,7 +66,7 @@ export default function Services() {
               <h3>{item.title}</h3>
               <p>{item.description}</p>
               <div className="service-detail">{item.detail}</div>
-              <button type="button" onClick={() => selectService(item.value)} className="service-book">احجز هذه الجلسة <span aria-hidden="true">←</span></button>
+              <ContactLink service={item.value} className="service-book" label={`احجز ${item.title} عبر واتساب`}>احجز عبر واتساب <span aria-hidden="true">←</span></ContactLink>
             </div>
           </article>
         ))}
