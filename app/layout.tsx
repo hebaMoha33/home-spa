@@ -38,7 +38,7 @@ export default function RootLayout({
     <html lang="ar" dir="rtl">
       <head>
         <link rel="preconnect" href="https://images.pexels.com" />
-        <link rel="stylesheet" href="/home-spa-design.css?v=5" />
+        <link rel="stylesheet" href="/home-spa-design.css?v=6" />
         {/* Google Tag Manager - HEAD */}
         <Script
           id="google-tag-manager"

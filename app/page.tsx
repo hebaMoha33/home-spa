@@ -47,6 +47,7 @@ import MapSection from "./components/MapSection";
 import FloatingButtons from "./components/FloatingButtons";
 import { Footer } from "./components/Footer";
 import WhyUs from "./components/WhyUs";
+import FAQ from "./components/FAQ";
 
 export default function Home() {
   return (
@@ -59,17 +60,7 @@ export default function Home() {
         <WhyUs />
         <BookingForm />
         <MapSection />
-        <section className="site-section faq faq-v4" id="faq">
-          <div className="section-heading">
-            <h2>الأسئلة الشائعة</h2><p>كل ما تحتاج معرفته قبل حجز الجلسة.</p>
-          </div>
-          <div className="faq-list">
-            <details><summary>هل الخدمة للرجال فقط؟</summary><p>نعم، جميع الجلسات مخصصة للرجال ويقدمها أخصائيون رجال.</p></details>
-            <details><summary>أين تقدمون الخدمة؟</summary><p>نقدم خدمة المساج المنزلي والفندقي داخل الرياض. اذكر الحي أو اسم الفندق عند الحجز للتأكد من التوفر.</p></details>
-            <details><summary>ما مدة الجلسة؟</summary><p>يمكنك اختيار 60 أو 90 أو 120 دقيقة في نموذج الحجز.</p></details>
-            <details><summary>كيف أعرف سعر الجلسة وأؤكد الموعد؟</summary><p>اختر الخدمة وتواصل معنا عبر واتساب لمعرفة السعر والمواعيد، أو أرسل طلبك من نموذج الحجز.</p></details>
-          </div>
-        </section>
+        <FAQ />
       </main>
       <FloatingButtons />
       <Footer />

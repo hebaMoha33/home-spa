@@ -396,3 +396,33 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .hero-v3 .hero-actions .primary-button{font-size:.85rem;padding:10px 9px;}
   .hero-services-link{font-size:.79rem;}
 }
+
+
+/* Wide city coverage, with the information card below the map controls. */
+.coverage-wide { position:relative; text-align:center; }
+.coverage-heading { max-width:720px; margin:0 auto 25px; }
+.coverage-heading h2 { font-size:clamp(1.75rem,3.2vw,2.55rem); line-height:1.35; color:#303a2f; }
+.coverage-heading p { margin-top:8px; color:#5f6258; }
+.coverage-stage { padding-bottom:44px; border-radius:20px; background:linear-gradient(180deg,#e9e7df 75%,#e7e4db80 100%); }
+.coverage-wide .coverage-map { border-radius:20px; border:1px solid #deddd2; box-shadow:0 6px 18px #28392412; }
+.coverage-wide .coverage-map iframe { width:100%; height:clamp(300px,36vw,430px); }
+.coverage-panel { position:relative; display:grid; grid-template-columns:1fr 1fr auto; align-items:center; gap:20px; width:min(860px,calc(100% - 54px)); margin:-30px auto 0; padding:23px 28px; border-radius:18px; border:1px solid #fff; background:rgba(255,254,250,.91); backdrop-filter:blur(18px); box-shadow:0 16px 42px #28392418; text-align:start; }
+.coverage-detail { display:flex; align-items:center; gap:12px; color:#435040; }
+.coverage-detail svg { width:30px; height:30px; flex:none; color:#8d7143; }
+.coverage-detail span { display:block; font-size:.79rem; color:#64675e; }
+.coverage-detail strong { display:block; font-size:1.03rem; font-weight:600; }
+.coverage-panel .primary-button { white-space:nowrap; justify-content:center; }
+.coverage-note { margin:14px auto 0; color:#63665d; font-size:.8rem; }
+.faq-contact { display:inline-flex; margin-top:19px; }
+@media(max-width:720px){
+  .coverage-stage { padding-bottom:25px; border-radius:14px; }
+  .coverage-wide .coverage-map { border-radius:14px; }
+  .coverage-wide .coverage-map iframe { height:285px; }
+  .coverage-panel { width:calc(100% - 20px); margin-top:-17px; padding:16px; grid-template-columns:1fr 1fr; gap:14px; border-radius:14px; }
+  .coverage-detail { gap:7px; }
+  .coverage-detail svg { width:23px; height:23px; }
+  .coverage-detail strong { font-size:.91rem; }
+  .coverage-panel .primary-button { grid-column:1 / -1; }
+  .coverage-heading p { font-size:.92rem; }
+}
+@media(max-width:350px){ .coverage-panel{grid-template-columns:1fr;} }
