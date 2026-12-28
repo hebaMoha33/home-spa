@@ -56,7 +56,8 @@ export default function Services() {
         <div><h2>خدمات المساج للرجال</h2></div>
         <p>اختر نوع الجلسة حسب ما تحتاجه، وحدد المدة المناسبة لك عند الحجز.</p>
       </div>
-      <div className="service-grid">
+      <p className="mobile-swipe-note">اسحب لتصفح الخدمات <span aria-hidden="true">←</span></p>
+      <div className="service-grid" tabIndex={0} aria-label="خدمات المساج، يمكن تمريرها أفقيًا">
         {items.map((item) => (
           <article className="service-card" key={item.value}>
             <div className="service-image">

@@ -41,7 +41,7 @@ export default function BookingForm() {
 
       const data = await res.json();
 
-      if (data.success) {
+      if (res.ok && data.success) {
   const globalWindow = window as WindowWithGtag;
 
   if (globalWindow.gtag) {
@@ -87,8 +87,8 @@ export default function BookingForm() {
         <div className="booking-card">
           <h3>بيانات الحجز</h3>
           <form className="booking-form" onSubmit={handleSubmit}>
-            <label>الاسم الكامل<input name="name" value={form.name} onChange={handleChange} type="text" autoComplete="name" required /></label>
-            <label>رقم الجوال<input name="phone" value={form.phone} onChange={handleChange} type="tel" autoComplete="tel" required dir="ltr" placeholder="05XXXXXXXX" /></label>
+            <label>الاسم الكامل<input name="name" value={form.name} onChange={handleChange} type="text" autoComplete="name" maxLength={120} required /></label>
+            <label>رقم الجوال<input name="phone" value={form.phone} onChange={handleChange} type="tel" autoComplete="tel" maxLength={25} required dir="ltr" placeholder="05XXXXXXXX" /></label>
             <label>نوع المساج<select name="service" value={form.service} onChange={handleChange} required>
               <option value="">اختر الخدمة</option>
               <option value="مساج سويدي">مساج سويدي</option>
@@ -101,7 +101,7 @@ export default function BookingForm() {
             <label>مدة الجلسة<select name="duration" value={form.duration} onChange={handleChange} required>
               <option value="">اختر المدة</option><option value="60 دقيقة">60 دقيقة</option><option value="90 دقيقة">90 دقيقة</option><option value="120 دقيقة">120 دقيقة</option>
             </select></label>
-            <label className="full-field">الحي أو الفندق وأي ملاحظات<textarea name="message" value={form.message} onChange={handleChange} rows={3} placeholder="اكتب تفاصيل موقع الجلسة" /></label>
+            <label className="full-field">الحي أو الفندق وأي ملاحظات<textarea name="message" value={form.message} onChange={handleChange} rows={3} maxLength={1000} placeholder="اكتب تفاصيل موقع الجلسة" /></label>
             <button type="submit" className="primary-button full-field" disabled={status === "جاري إرسال الطلب..."}>إرسال طلب الحجز</button>
           </form>
           {status && <p className="booking-status" role="status">{status}</p>}

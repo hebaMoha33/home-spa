@@ -7,7 +7,8 @@ export default function BlogPreview({ full = false }: { full?: boolean }) {
         <div><h2 id="blog-list-heading">{full ? "مقالات ودلائل المساج" : "من مدونة هوم سبا"}</h2><p>تعرف على أنواع الجلسات وكيفية اختيار وتجهيز حجزك في الرياض.</p></div>
         {!full && <a href="/blog" className="secondary-button">جميع المقالات <span aria-hidden="true">←</span></a>}
       </div>
-      <div className="blog-grid">
+      <p className="mobile-swipe-note">اسحب لتصفح المقالات <span aria-hidden="true">←</span></p>
+      <div className="blog-grid" tabIndex={0} aria-label="المقالات، يمكن تمريرها أفقيًا">
         {articles.map(article => (
           <article key={article.slug} className="blog-card">
             <a className="blog-photo" href={"/blog/"+article.slug} tabIndex={-1} aria-hidden="true"><img src={articleImage(article.image)} alt={article.alt} width="1000" height="667" loading="lazy"/></a>
