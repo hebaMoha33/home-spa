@@ -16,3 +16,5 @@ All free under the Pexels license: https://www.pexels.com/license/ . Photo credi
 - Cupping equipment: Anvar Tushakov, https://www.pexels.com/photo/cupping-therapy-cups-on-table-in-physical-therapists-office-11581415/
 - Towels and equipment: Castorly Stock, https://www.pexels.com/photo/blue-glass-bottle-beside-white-towel-3872899/
 - Massage table: KoolShooters, https://www.pexels.com/photo/massage-table-in-the-room-6628473/
+
+Blog uses the same previously documented stock photographs (5473182, 5473177, 6628473). They are illustrative and do not show verified Home Spa staff or locations in Saudi Arabia.

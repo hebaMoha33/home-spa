@@ -7,11 +7,12 @@ import Brand from "./Brand";
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const links = [
-    { href: "#services", text: "خدمات المساج" },
-    { href: "#about", text: "عن هوم سبا" },
-    { href: "#coverage", text: "مناطق الخدمة" },
-    { href: "#faq", text: "الأسئلة الشائعة" },
-    { href: "#booking", text: "نموذج الحجز" },
+    { href: "/#services", text: "خدمات المساج" },
+    { href: "/#about", text: "عن هوم سبا" },
+    { href: "/#coverage", text: "مناطق الخدمة" },
+    { href: "/#faq", text: "الأسئلة الشائعة" },
+    { href: "/blog", text: "المدونة" },
+    { href: "/#booking", text: "نموذج الحجز" },
   ];
   return (
     <header className="site-header">

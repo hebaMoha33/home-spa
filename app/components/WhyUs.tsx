@@ -9,11 +9,12 @@ export default function WhyUs() {
         </figure>
         <div className="about-copy">
           <h2>راحة المنزل،<br /> وخصوصية الجلسة.</h2>
-          <p>في هوم سبا نقدم خدمات المساج للرجال داخل الرياض. يمكنك اختيار الجلسة المناسبة والتنسيق معنا في المكان والوقت المتاحين.</p>
+          <p>هوم سبا خدمة مساج رجالي منزلية وفندقية، نغطي جميع أحياء الرياض على مدار الساعة. ينسق فريق خدمة العملاء معك نوع الجلسة والأخصائي المناسب.</p>
           <div className="about-points">
-            <article><span aria-hidden="true">✓</span><div><h3>خدمة رجالية</h3><p>الجلسات مخصصة للرجال ويقدمها أخصائيون رجال.</p></div></article>
-            <article><span aria-hidden="true">✓</span><div><h3>المنزل أو الفندق</h3><p>نسق مكان الجلسة مع فريقنا داخل الرياض.</p></div></article>
-            <article><span aria-hidden="true">✓</span><div><h3>وضوح قبل الحجز</h3><p>اتفق على المدة والسعر والموعد قبل التأكيد.</p></div></article>
+            <article><span aria-hidden="true">✓</span><div><h3>خدمة رجالية</h3><p>فريق المساج من الأخصائيين الفلبينيين الرجال فقط.</p></div></article>
+            <article><span aria-hidden="true">✓</span><div><h3>تجهيزات كاملة</h3><p>يحضر الأخصائي مستلزمات الجلسة إلى منزلك أو فندقك.</p></div></article>
+            <article><span aria-hidden="true">✓</span><div><h3>أخصائيون لأنواع المساج المختلفة</h3><p>يساعدك فريق خدمة العملاء في اختيار نوع الجلسة والتنسيق مع الأخصائي المناسب.</p></div></article>
+            <article><span aria-hidden="true">✓</span><div><h3>خدمة عملاء وتنسيق الحجز</h3><p>استفسر عن السعر والموعد وتفاصيل الجلسة قبل تأكيد الحجز.</p></div></article>
           </div>
           <ContactLink className="secondary-button" label="احجز جلستك عبر واتساب">احجز عبر واتساب</ContactLink>
         </div>

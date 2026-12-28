@@ -48,6 +48,8 @@ import FloatingButtons from "./components/FloatingButtons";
 import { Footer } from "./components/Footer";
 import WhyUs from "./components/WhyUs";
 import FAQ from "./components/FAQ";
+import Reviews from "./components/Reviews";
+import BlogPreview from "./components/BlogPreview";
 
 export default function Home() {
   return (
@@ -61,6 +63,8 @@ export default function Home() {
         <BookingForm />
         <MapSection />
         <FAQ />
+        <Reviews />
+        <BlogPreview />
       </main>
       <FloatingButtons />
       <Footer />
