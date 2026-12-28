@@ -9,7 +9,7 @@ export default function MapSection() {
       </div>
       <div className="coverage-stage">
         <div className="coverage-map">
-          <iframe title="خريطة مدينة الرياض - نطاق الخدمة" src="https://www.google.com/maps?q=Riyadh%2C%20Saudi%20Arabia&z=11&output=embed" width="1024" height="420" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+          <iframe title="خريطة مدينة الرياض - نطاق الخدمة" src="https://www.google.com/maps?q=Riyadh%2C%20Saudi%20Arabia&z=11&output=embed" loading="lazy" style={{display:"block",position:"absolute",inset:0,width:"100%",height:"100%",border:0}} referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
         </div>
       </div>
       <div className="coverage-panel">

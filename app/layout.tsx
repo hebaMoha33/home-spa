@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import ScrollReveal from "./components/ScrollReveal";
 import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, isPreview } from "./site-config";
 
 const geistSans = Geist({
@@ -38,7 +39,7 @@ export default function RootLayout({
     <html lang="ar" dir="rtl">
       <head>
         <link rel="preconnect" href="https://images.pexels.com" />
-        <link rel="stylesheet" href="/home-spa-design.css?v=9" />
+        <link rel="stylesheet" href="/home-spa-design.css?v=10" />
         {/* Google Tag Manager - HEAD */}
         <Script
           id="google-tag-manager"
@@ -97,6 +98,7 @@ export default function RootLayout({
         </Script>
 
         {children}
+        <ScrollReveal />
       </body>
     </html>
   );
