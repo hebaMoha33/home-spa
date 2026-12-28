@@ -23,9 +23,9 @@ export default function Home() {
         <WhyUs />
         <BookingForm />
         <MapSection />
-        <section className="site-section faq" id="faq">
+        <section className="site-section faq faq-v4" id="faq">
           <div className="section-heading">
-            <h2>الأسئلة الشائعة</h2>
+            <h2>الأسئلة الشائعة</h2><p>كل ما تحتاج معرفته قبل حجز الجلسة.</p>
           </div>
           <div className="faq-list">
             <details><summary>هل الخدمة للرجال فقط؟</summary><p>نعم، جميع الجلسات مخصصة للرجال ويقدمها أخصائيون رجال.</p></details>

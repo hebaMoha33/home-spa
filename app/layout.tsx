@@ -35,7 +35,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl">
       <head>
-        <link rel="stylesheet" href="/home-spa-design.css?v=3" />
+        <link rel="stylesheet" href="/home-spa-design.css?v=4" />
         {/* Google Tag Manager - HEAD */}
         <Script
           id="google-tag-manager"

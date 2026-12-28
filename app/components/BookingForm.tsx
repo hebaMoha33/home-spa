@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface WindowWithGtag extends Window {
   gtag?: (...args: unknown[]) => void;
@@ -16,6 +16,14 @@ export default function BookingForm() {
   });
 
   const [status, setStatus] = useState("");
+  useEffect(() => {
+    const onSelectService = (event: Event) => {
+      const value = (event as CustomEvent<string>).detail;
+      if (typeof value === "string") setForm(prev => ({ ...prev, service: value }));
+    };
+    window.addEventListener("home-spa:select-service", onSelectService);
+    return () => window.removeEventListener("home-spa:select-service", onSelectService);
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -80,10 +88,9 @@ export default function BookingForm() {
     <section id="booking" className="booking-section">
       <div className="site-section booking-grid">
         <div className="booking-copy">
-          <p className="eyebrow">الحجز</p>
-          <h2>احجز جلستك في ثلاث خطوات</h2>
+          <h2>احجز موعدك بسهولة</h2>
           <p>أرسل طلبك وسنتواصل معك لتأكيد الموعد والتفاصيل. تقديم الطلب لا يعني تأكيد الحجز فورًا.</p>
-          <ol><li>اختر نوع المساج والمدة.</li><li>حدد الحي أو الفندق.</li><li>انتظر التواصل لتأكيد الموعد والسعر.</li></ol>
+          <ol className="booking-steps"><li><strong>اختر الجلسة</strong><span>نوع المساج والمدة المناسبة.</span></li><li><strong>أرسل بياناتك</strong><span>الحي أو الفندق ورقم التواصل.</span></li><li><strong>أكد موعدك</strong><span>تواصل معنا لتأكيد السعر والوقت.</span></li></ol>
         </div>
         <div className="booking-card">
           <h3>بيانات الحجز</h3>

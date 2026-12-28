@@ -45,23 +45,13 @@ export default function FloatingButtons() {
 
 
   return (
-    <div
-      style={{
-        position: "fixed",
-        bottom: "18px",
-        left: "18px",
-        display: "flex",
-        flexDirection: "column",
-        gap: "10px",
-        zIndex: 1000,
-      }}
-    >
+    <div className="floating-contact-buttons">
       {/* واتساب */}
       <motion.a
         href={`https://wa.me/${whatsappNumber}`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="تواصل معنا عبر واتساب"
+        className="floating-whatsapp" aria-label="تواصل معنا عبر واتساب"
         onClick={(e) => {
           if (
             e.button !== 0 ||
@@ -78,7 +68,7 @@ export default function FloatingButtons() {
             "AW-17841696051/zpGuCMTQpcQcELPayrtC"
           );
         }}
-        whileHover={{ scale: 1.15 }}
+        whileHover={{ scale: 1.06 }}
         style={{
           background:
             "#187d50",
@@ -101,7 +91,7 @@ export default function FloatingButtons() {
       {/* اتصال */}
       <motion.a
         href={`tel:${phoneNumber}`}
-        aria-label="اتصل بنا"
+        className="floating-phone" aria-label="اتصل بنا"
         onClick={(e) => {
           if (
             e.button !== 0 ||
@@ -118,7 +108,7 @@ export default function FloatingButtons() {
             "AW-17841696051/KeXLCJe6mcQcELPayrtC"
           );
         }}
-        whileHover={{ scale: 1.15 }}
+        whileHover={{ scale: 1.06 }}
         style={{
           background:
             "#454B3E",

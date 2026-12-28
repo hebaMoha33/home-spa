@@ -1,16 +1,15 @@
 export default function MapSection() {
   return (
-    <section id="coverage" className="site-section coverage-grid">
-      <figure className="coverage-picture">
-        <img src="/riyadh-diplomatic-quarter.jpg" alt="مشهد واقعي لمدينة الرياض من الحي الدبلوماسي" loading="lazy" width="1000" height="750" />
-        <figcaption>الرياض · <a href="https://commons.wikimedia.org/wiki/File:Riyadh_skyline.jpg" target="_blank" rel="noreferrer">Thesadcactus</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · عرض مقصوص</figcaption>
-      </figure>
-      <div>
-        <p className="eyebrow">مناطق الخدمة</p>
-        <h2>نصل إليك داخل الرياض</h2>
-        <p>سواء كنت في منزلك أو فندقك، اذكر الحي أو اسم الفندق عند الحجز للتأكد من توفر الخدمة في موقعك.</p>
-        <a className="secondary-button" href="#booking">استفسر عن التوفر</a>
+    <section id="coverage" className="site-section coverage-grid coverage-v4">
+      <div className="coverage-copy">
+        <h2>نصل إليك في الرياض</h2>
+        <p>خدمة مساج رجالية في المنزل أو الفندق داخل الرياض. أخبرنا بالحي الذي تقيم فيه أو اسم الفندق، وسنؤكد لك توفر الخدمة والموعد.</p>
+        <div className="coverage-locations"><span>المنزل</span><span>الفندق</span><span>داخل الرياض</span></div>
+        <a className="primary-button" href="#booking">استفسر عن التوفر <span aria-hidden="true">←</span></a>
       </div>
+      <figure className="coverage-picture">
+        <img src="https://images.pexels.com/photos/6628473/pexels-photo-6628473.jpeg?auto=compress&cs=tinysrgb&w=960" alt="طاولة مساج مجهزة في مساحة هادئة" loading="lazy" width="960" height="1440" />
+      </figure>
     </section>
   );
 }

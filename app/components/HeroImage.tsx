@@ -13,7 +13,6 @@ export default function HeroImage() {
         </div>
         <figure className="hero-picture">
           <img src="https://images.pexels.com/photos/5888130/pexels-photo-5888130.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="صورة توضيحية لجلسة مساج لعميل رجل بواسطة أخصائي مساج رجالي" width="1600" height="1067" fetchPriority="high" />
-          <figcaption>صورة توضيحية · <a href="https://www.pexels.com/photo/a-man-having-a-body-massage-5888130/" target="_blank" rel="noreferrer">Gustavo Fring / Pexels</a></figcaption>
         </figure>
       </div>
       <div className="hero-benefits">
