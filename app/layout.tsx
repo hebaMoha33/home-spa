@@ -6,6 +6,9 @@ import "./globals.css";
 import ScrollReveal from "./components/ScrollReveal";
 import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, isPreview } from "./site-config";
 
+// Never send development or Preview traffic to the live ad account.
+const analyticsEnabled = process.env.VERCEL_ENV === "production";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -41,7 +44,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://images.pexels.com" />
         <link rel="stylesheet" href="/home-spa-design.css?v=10" />
         {/* Google Tag Manager - HEAD */}
-        <Script
+        {analyticsEnabled && <Script
           id="google-tag-manager"
           strategy="beforeInteractive"
         >
@@ -60,13 +63,14 @@ export default function RootLayout({
               f.parentNode.insertBefore(j,f);
             })(window,document,'script','dataLayer','GTM-5PR4NP42');
           `}
-        </Script>
+        </Script>}
       </head>
 
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${arabicFont.variable} antialiased`}
       >
         {/* Google Tag Manager - BODY */}
+        {analyticsEnabled && <>
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5PR4NP42"
@@ -96,6 +100,7 @@ export default function RootLayout({
             gtag('config', 'AW-17841696051');
           `}
         </Script>
+        </>}
 
         {children}
         <ScrollReveal />
