@@ -46,9 +46,7 @@ export default function BookingForm() {
 
   if (globalWindow.gtag) {
     globalWindow.gtag("event", "conversion", {
-      send_to: "AW-17841696051/100SCKyUjMQcELPayrtC",
-      value: 1,
-      currency: "SAR",
+      send_to: "AW-17841696051/G1o9CMWKztcdELPayrtC",
       event_callback: () => {
         window.location.href = "/thank-you";
       },

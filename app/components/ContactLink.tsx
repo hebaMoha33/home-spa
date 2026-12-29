@@ -4,8 +4,8 @@ import type { ReactNode } from "react";
 
 export const CONTACT_PHONE = "+966578369792";
 const WHATSAPP_NUMBER = "966578369792";
-const whatsappConversion = "AW-17841696051/zpGuCMTQpcQcELPayrtC";
-const phoneConversion = "AW-17841696051/KeXLCJe6mcQcELPayrtC";
+const whatsappConversion = "AW-17841696051/dBGbCMiKztcdELPayrtC";
+const phoneConversion = "AW-17841696051/MSxcCMuKztcdELPayrtC";
 
 type Props = {
   channel?: "whatsapp" | "phone";
@@ -29,8 +29,6 @@ export default function ContactLink({ channel = "whatsapp", service, message, cl
     const globalWindow = window as Window & { gtag?: (...args: unknown[]) => void };
     globalWindow.gtag?.("event", "conversion", {
       send_to: isWhatsApp ? whatsappConversion : phoneConversion,
-      value: 1.0,
-      currency: "SAR",
       transport_type: "beacon",
     });
   };
