@@ -1,0 +1,16 @@
+{
+ "id": "/admin",
+ "name": "إدارة هوم سبا",
+ "short_name": "هوم سبا إدارة",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/admin",
+ "scope": "/admin",
+ "display": "standalone",
+ "background_color": "#f7f5ef",
+ "theme_color": "#344136",
+ "icons": [
+  {"src":"/admin/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+  {"src":"/admin/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+ ]
+}

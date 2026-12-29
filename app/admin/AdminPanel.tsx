@@ -1,5 +1,6 @@
 "use client";
 import {useState,useEffect,type FormEvent} from "react";
+import AdminApp from "./AdminApp";
 import {categories,type Question,type Review} from "../lib/content-types";
 
 type Booking={id:string;created_at:string;name:string;phone:string;service:string;duration:string;message:string;status:string;price:number|null;admin_note:string};
@@ -44,9 +45,10 @@ export default function AdminPanel({configured,authenticated}:{configured:boolea
   }
   const bookings=data.bookings.filter(b=>(filter==="all"||b.status===filter)&&(!search||[b.name,b.phone,b.service].some(v=>v.toLowerCase().includes(search.toLowerCase()))));
   const reviews=data.reviews.filter(r=>reviewFilter==="all"||r.status===reviewFilter);
-  if(!authenticated)return <main className="admin-shell admin-login"><section className="admin-card"><h1>إدارة هوم سبا</h1><p>تسجيل دخول المسؤول</p>{!configured?<p className="admin-alert">لم تكتمل تهيئة قاعدة البيانات وحساب الإدارة. اتبعي خطوات الربط في دليل الإعداد.</p>:<form className="admin-form" onSubmit={signIn}><label>البريد الإلكتروني<input type="email" name="email" required autoComplete="username" dir="ltr"/></label><label>كلمة المرور<input type="password" name="password" required autoComplete="current-password"/></label><button className="primary-button" disabled={busy} type="submit">{busy?"جاري الدخول...":"تسجيل الدخول"}</button></form>}{status&&<p role="status">{status}</p>}<a href="/">العودة إلى الموقع</a></section></main>;
+  if(!authenticated)return <main className="admin-shell admin-login"><section className="admin-card"><h1>إدارة هوم سبا</h1><p>تسجيل دخول المسؤول</p>{!configured?<p className="admin-alert">لم تكتمل تهيئة قاعدة البيانات وحساب الإدارة. اتبعي خطوات الربط في دليل الإعداد.</p>:<form className="admin-form" onSubmit={signIn}><label>البريد الإلكتروني<input type="email" name="email" required autoComplete="username" dir="ltr"/></label><label>كلمة المرور<input type="password" name="password" required autoComplete="current-password"/></label><button className="primary-button" disabled={busy} type="submit">{busy?"جاري الدخول...":"تسجيل الدخول"}</button></form>}{status&&<p role="status">{status}</p>}<a href="/">العودة إلى الموقع</a><AdminApp authenticated={false}/></section></main>;
   return <main className="admin-shell">
     <header className="admin-header"><div><h1>إدارة هوم سبا</h1><p>الحجوزات والمحتوى وتقييمات العملاء</p></div><div><a href="/" target="_blank" rel="noopener noreferrer">الموقع</a><button type="button" className="secondary-button" onClick={logout} disabled={busy}>خروج</button></div></header>
+    <AdminApp authenticated={true}/>
     <div className="admin-stats"><div><span>حجوزات جديدة</span><strong>{data.bookings.filter(b=>b.status==="new").length}</strong></div><div><span>أسئلة منشورة</span><strong>{data.faqs.filter(q=>q.visible).length}</strong></div><div><span>تقييمات معلقة</span><strong>{data.reviews.filter(r=>r.status==="pending").length}</strong></div></div>
     <nav className="admin-tabs" aria-label="أقسام الإدارة">{([["bookings","الحجوزات"],["faqs","الأسئلة الشائعة"],["reviews","التقييمات"]] as const).map(([key,label])=><button key={key} type="button" className={tab===key?"active":""} aria-pressed={tab===key} onClick={()=>{setTab(key);setStatus("");}}>{label}</button>)}</nav>
     {status&&<p className="admin-alert" role="status">{status}</p>}

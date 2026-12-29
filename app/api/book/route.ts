@@ -1,6 +1,8 @@
 export const runtime = "nodejs";
 import { NextRequest, NextResponse } from "next/server";
 import {db,dbConfigured,notifyTelegram} from "../../lib/db";
+import {notifyNewBooking} from "../../lib/web-push";
+import {after} from "next/server";
 
 const services = ["مساج سويدي","مساج تايلندي","مساج VIP فاخر","مساج أحجار ساخنة","مساج استرخائي","كاسات هواء"];
 const durations = ["60 دقيقة","90 دقيقة","120 دقيقة"];
@@ -19,7 +21,7 @@ export async function POST(req: NextRequest) {
     const telegramMessage = `📥 طلب حجز جديد\n\n👤 الاسم: ${name}\n📞 الجوال: ${phone}\n💆 نوع المساج: ${service}\n⏱️ مدة الجلسة: ${duration}\n📝 الملاحظات: ${message || "لا يوجد"}`;
     if (dbConfigured) {
       await db("bookings","","POST",{name,phone,service,duration,message});
-      if (!await notifyTelegram(telegramMessage)) console.error("Booking saved; Telegram notification failed");
+      after(async()=>{ await Promise.allSettled([notifyNewBooking(),notifyTelegram(telegramMessage).then(ok=>{if(!ok)console.error("Booking saved; Telegram notification failed");})]); });
     } else if (!await notifyTelegram(telegramMessage)) {
       return NextResponse.json({success:false,message:"تعذر إرسال الطلب الآن. يرجى التواصل عبر واتساب."},{status:502});
     }
