@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { captureAdClick } from "../lib/lead-attribution";
 
 interface WindowWithGtag extends Window {
   gtag?: (...args: unknown[]) => void;
@@ -16,6 +17,7 @@ export default function BookingForm() {
   });
 
   const [status, setStatus] = useState("");
+  const [adsConsent,setAdsConsent]=useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -36,7 +38,7 @@ export default function BookingForm() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify({...form,adsConsent,adClick:adsConsent?captureAdClick():null}),
       });
 
       const data = await res.json();
@@ -100,6 +102,7 @@ export default function BookingForm() {
               <option value="">اختر المدة</option><option value="60 دقيقة">60 دقيقة</option><option value="90 دقيقة">90 دقيقة</option><option value="120 دقيقة">120 دقيقة</option>
             </select></label>
             <label className="full-field">الحي أو الفندق وأي ملاحظات<textarea name="message" value={form.message} onChange={handleChange} rows={3} maxLength={1000} placeholder="اكتب تفاصيل موقع الجلسة" /></label>
+            <label className="full-field" style={{display:"flex",flexDirection:"row",alignItems:"center",gap:8,fontSize:"0.85rem"}}><input type="checkbox" checked={adsConsent} onChange={e=>setAdsConsent(e.target.checked)} style={{width:"auto",minWidth:16}}/> أوافق اختياريًا على ربط طلب الحجز بإعلان Google لقياس نتائج الإعلان.</label>
             <button type="submit" className="primary-button full-field" disabled={status === "جاري إرسال الطلب..."}>إرسال طلب الحجز</button>
           </form>
           {status && <p className="booking-status" role="status">{status}</p>}

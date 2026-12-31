@@ -20,7 +20,10 @@ export async function POST(req: NextRequest) {
     }
     const telegramMessage = `📥 طلب حجز جديد\n\n👤 الاسم: ${name}\n📞 الجوال: ${phone}\n💆 نوع المساج: ${service}\n⏱️ مدة الجلسة: ${duration}\n📝 الملاحظات: ${message || "لا يوجد"}`;
     if (dbConfigured) {
-      await db("bookings","","POST",{name,phone,service,duration,message});
+      const click=data.adClick;
+      const consent=data.adsConsent===true;
+      const validClick=consent&&click&&["gclid","gbraid","wbraid"].includes(click.kind)&&typeof click.id==="string"&&/^[A-Za-z0-9_-]{1,300}$/.test(click.id);
+      await db("bookings","","POST",{name,phone,service,duration,message,ads_consent:consent,...(validClick?{ad_click_kind:click.kind,ad_click_id:click.id}:{})});
       after(async()=>{ await Promise.allSettled([notifyNewBooking(),notifyTelegram(telegramMessage).then(ok=>{if(!ok)console.error("Booking saved; Telegram notification failed");})]); });
     } else if (!await notifyTelegram(telegramMessage)) {
       return NextResponse.json({success:false,message:"تعذر إرسال الطلب الآن. يرجى التواصل عبر واتساب."},{status:502});

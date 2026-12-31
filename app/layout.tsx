@@ -4,6 +4,7 @@ import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import ScrollReveal from "./components/ScrollReveal";
+import LeadAttribution from "./components/LeadAttribution";
 import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, isPreview } from "./site-config";
 
 // Never send development or Preview traffic to the live ad account.
@@ -68,6 +69,7 @@ export default function RootLayout({
         </Script>
         </>}
 
+        {analyticsEnabled && <LeadAttribution />}
         {children}
         <ScrollReveal />
       </body>

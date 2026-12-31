@@ -49,6 +49,7 @@ export default function AdminPanel({configured,authenticated}:{configured:boolea
   return <main className="admin-shell">
     <header className="admin-header"><div><h1>إدارة هوم سبا</h1><p>الحجوزات والمحتوى وتقييمات العملاء</p></div><div><a href="/" target="_blank" rel="noopener noreferrer">الموقع</a><button type="button" className="secondary-button" onClick={logout} disabled={busy}>خروج</button></div></header>
     <AdminApp authenticated={true}/>
+    <section className="admin-card" style={{marginBottom:16}}><div className="admin-section-head"><div><h2>متابعة العملاء والتحويلات</h2><p>وقت التواصل، حالة العميل، المدفوعات والإحالات</p></div><a className="primary-button" href="/admin/leads">فتح سجل العملاء</a></div></section>
     <div className="admin-stats"><div><span>حجوزات جديدة</span><strong>{data.bookings.filter(b=>b.status==="new").length}</strong></div><div><span>أسئلة منشورة</span><strong>{data.faqs.filter(q=>q.visible).length}</strong></div><div><span>تقييمات معلقة</span><strong>{data.reviews.filter(r=>r.status==="pending").length}</strong></div></div>
     <nav className="admin-tabs" aria-label="أقسام الإدارة">{([["bookings","الحجوزات"],["faqs","الأسئلة الشائعة"],["reviews","التقييمات"]] as const).map(([key,label])=><button key={key} type="button" className={tab===key?"active":""} aria-pressed={tab===key} onClick={()=>{setTab(key);setStatus("");}}>{label}</button>)}</nav>
     {status&&<p className="admin-alert" role="status">{status}</p>}

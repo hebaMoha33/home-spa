@@ -1,7 +1,7 @@
 // Server-only: do not import this module into a client component.
 export const dbConfigured = Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 export const authConfigured = Boolean(dbConfigured && process.env.SUPABASE_ANON_KEY && process.env.ADMIN_EMAIL);
-export async function db<T>(table: "bookings" | "faqs" | "reviews" | "admin_push_config" | "admin_push_devices", query = "", method = "GET", body?: unknown): Promise<T> {
+export async function db<T>(table: "bookings" | "faqs" | "reviews" | "admin_push_config" | "admin_push_devices" | "contact_clicks", query = "", method = "GET", body?: unknown): Promise<T> {
   if (!dbConfigured) throw new Error("Database not configured");
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY!;
   const headers: Record<string,string> = {apikey:key,"Content-Type":"application/json",Prefer:"return=representation"};

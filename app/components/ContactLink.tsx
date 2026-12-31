@@ -27,6 +27,10 @@ export default function ContactLink({ channel = "whatsapp", service, message, cl
 
   const track = () => {
     const globalWindow = window as Window & { gtag?: (...args: unknown[]) => void };
+    try {
+      const payload=JSON.stringify({id:crypto.randomUUID(),channel});
+      void fetch("/api/contact-click",{method:"POST",headers:{"Content-Type":"application/json"},body:payload,keepalive:true}).catch(()=>{});
+    } catch {}
     globalWindow.gtag?.("event", "conversion", {
       send_to: isWhatsApp ? whatsappConversion : phoneConversion,
       transport_type: "beacon",
